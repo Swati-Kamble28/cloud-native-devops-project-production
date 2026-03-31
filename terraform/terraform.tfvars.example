@@ -1,0 +1,9 @@
+aws_region      = "eu-central-1"
+project_name    = "cloud-native-devops-project"
+environment     = "production"
+instance_type   = "t3.small"
+public_key_path = "~/.ssh/id_rsa.pub"
+
+# Set this to your IP or CIDR to restrict SSH, app, Grafana, and Prometheus access.
+# Example: "203.0.113.5/32" for a single IP. This field is required — no default.
+allowed_cidr    = "YOUR_IP/32"

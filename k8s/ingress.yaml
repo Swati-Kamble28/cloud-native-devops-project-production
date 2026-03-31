@@ -1,0 +1,22 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: flask-devops-ingress
+  namespace: devops-project
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+spec:
+  ingressClassName: nginx
+  rules:
+    # Replace devops.local with your actual domain (e.g. app.yourdomain.com)
+    # For local testing add "127.0.0.1 devops.local" to /etc/hosts
+    - host: devops.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: flask-devops-service
+                port:
+                  number: 80

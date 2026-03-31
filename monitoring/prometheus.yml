@@ -1,0 +1,15 @@
+global:
+  scrape_interval: 30s
+  evaluation_interval: 30s
+
+# Load alert rules
+rule_files:
+  - "alert-rules.yml"
+
+scrape_configs:
+  # Docker Compose target — hostname "app" resolves via Docker network
+  # For Kubernetes, replace with kubernetes_sd_configs or a ServiceMonitor
+  - job_name: "flask-app"
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["app:5000"]
