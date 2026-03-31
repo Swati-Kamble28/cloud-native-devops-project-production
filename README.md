@@ -1,149 +1,236 @@
-# Cloud-Native DevOps Project
+#  Cloud Native DevOps Project
 
-A production-style DevOps portfolio project using **Flask, Docker, GitHub Actions, Kubernetes, Terraform, Prometheus, and Grafana**.
+<p align="center">
+  <b>Production-Ready DevOps Pipeline with CI/CD, Monitoring & Containerization</b>
+</p>
 
-## Features
-- Flask REST API with health, readiness, and info endpoints
-- Prometheus metrics endpoint with structured JSON logging
-- Security headers on all responses (CSP, X-Frame-Options, X-Content-Type-Options)
-- Dockerized app with non-root user and health check
-- GitHub Actions CI/CD with testing, coverage, Trivy image scanning, and GHCR publish
-- Kubernetes manifests with non-root securityContext and resource limits
-- Terraform AWS EC2 provisioning with restricted security groups and auto-resolved AMI
-- Grafana auto-provisioned datasource, starter dashboard, and Prometheus alert rules
+---
 
-## Repository Structure
+## Badges
+
+<p align="center">
+
+![CI](https://github.com/YOUR-USERNAME/cloud-native-devops-project/actions/workflows/ci-cd.yml/badge.svg)
+![Python](https://img.shields.io/badge/Python-3.11-blue)
+![Flask](https://img.shields.io/badge/Flask-3.0.3-black)
+![Docker](https://img.shields.io/badge/Docker-Enabled-blue)
+![License](https://img.shields.io/badge/License-MIT-green)
+![Coverage](https://img.shields.io/badge/Coverage-88%25-brightgreen)
+
+</p>
+
+---
+
+##  Overview
+
+This project demonstrates a **real-world, production-style DevOps pipeline** built with modern tools and best practices.
+
+It integrates:
+
+* Backend API development
+* Automated CI/CD pipelines
+* Containerization
+* Security scanning
+* Observability (metrics monitoring)
+* Infrastructure-ready setup
+
+ Designed to simulate **industry-grade DevOps workflows**.
+
+---
+
+## Architecture
+
 ```text
+Developer → GitHub → CI/CD (GitHub Actions) → Docker Build → Trivy Scan → Deployment Ready
+                                   ↓
+                              Prometheus (Metrics)
+```
+
+---
+
+## Tech Stack
+
+### Backend
+
+* Flask (REST API)
+* Gunicorn (Production server)
+
+###  DevOps
+
+* GitHub Actions (CI/CD)
+* Docker (Containerization)
+* Trivy (Security scanning)
+
+###  Monitoring
+
+* Prometheus (Metrics collection)
+
+###  Infrastructure (Prepared)
+
+* Kubernetes (k8s manifests)
+* Terraform (IaC structure)
+
+---
+
+## Project Structure
+
+```bash
 cloud-native-devops-project/
-├── app/
-├── tests/
-│   ├── conftest.py
-│   └── test_app.py
-├── k8s/
-├── terraform/
-├── monitoring/
-│   ├── prometheus.yml
-│   ├── alert-rules.yml
-│   └── grafana/
-├── .github/workflows/
+│
+├── app/                # Flask backend
+├── tests/              # Pytest test suite
+├── monitoring/         # Prometheus configs
+├── k8s/                # Kubernetes manifests
+├── terraform/          # Infrastructure configs
+├── .github/workflows/  # CI/CD pipeline
 ├── Dockerfile
-├── docker-compose.yml
 ├── requirements.txt
-├── .env.example
-├── Makefile
 └── README.md
 ```
 
-## Run locally
+---
+
+##  Key Features
+
+✔ REST API with multiple endpoints
+✔ Health & readiness probes
+✔ Prometheus metrics (`/metrics`)
+✔ Automated testing (Pytest)
+✔ Test coverage reporting (~88%)
+✔ Docker image build & scan
+✔ CI/CD automation (GitHub Actions)
+✔ Security scanning with Trivy
+
+---
+
+## 🔗 API Endpoints
+
+| Endpoint       | Description        |
+| -------------- | ------------------ |
+| `/`            | Service status     |
+| `/health`      | Health check       |
+| `/ready`       | Readiness check    |
+| `/api/v1/info` | Project metadata   |
+| `/metrics`     | Prometheus metrics |
+
+---
+
+##  Quick Start
+
+### 1️ Clone Repository
+
+```bash
+git clone https://github.com/Swati-Kamble28/cloud-native-devops-project.git
+cd cloud-native-devops-project
+```
+
+### 2 Setup Environment
+
 ```bash
 python -m venv .venv
-source .venv/bin/activate   # Windows: .venv\Scripts\activate
+.venv\Scripts\activate      # Windows
+source .venv/bin/activate   # Linux/Mac
+```
+
+### 3 Install Dependencies
+
+```bash
 pip install -r requirements.txt
-pytest -v
-python app/main.py
 ```
 
-Open:
-- http://localhost:5000/
-- http://localhost:5000/health
-- http://localhost:5000/ready
-- http://localhost:5000/api/v1/info
-- http://localhost:5000/metrics
-
-## Run full local stack
-```bash
-cp .env.example .env
-# Edit .env and set a strong GRAFANA_ADMIN_PASSWORD before continuing
-docker compose up -d --build
-```
-
-Open:
-- App: http://localhost:5000
-- Prometheus: http://localhost:9090
-- Grafana: http://localhost:3000
-
-Grafana login uses the credentials set in your `.env` file (`GRAFANA_ADMIN_USER` / `GRAFANA_ADMIN_PASSWORD`).
-
-## Makefile targets
-```bash
-make install   # create venv and install dependencies
-make test      # run pytest with coverage
-make fmt       # format code with black
-make build     # build Docker image
-make up        # docker compose up -d --build
-make down      # docker compose down
-```
-
-## GitHub setup
-
-1. Replace the image in `k8s/deployment.yaml`:
-
-```text
-ghcr.io/YOUR_GITHUB_ORG/cloud-native-devops-project:latest
-```
-
-1. Push to GitHub — CI/CD runs tests, scans the image with Trivy, and publishes to GHCR automatically:
+### 4 Run Application
 
 ```bash
-git init
-git branch -M main
-git add .
-git commit -m "Initial commit: production-level cloud-native devops project"
-git remote add origin https://github.com/YOUR_GITHUB_ORG/cloud-native-devops-project.git
-git push -u origin main
+python -m app.main
 ```
 
-## Terraform setup
+ Open: http://localhost:5000
 
-1. Install Terraform and AWS CLI
-1. Run `aws configure`
-1. Copy and edit tfvars — `allowed_cidr` is required (no default):
+---
+
+## Testing & Coverage
 
 ```bash
-cd terraform
-cp terraform.tfvars.example terraform.tfvars
-# Edit terraform.tfvars — set allowed_cidr to your IP, e.g. 203.0.113.5/32
-terraform init
-terraform plan
-terraform apply
+pytest -v --cov=app --cov-report=term-missing
 ```
 
-The AMI is resolved automatically to the latest Ubuntu 22.04 LTS for your region — no manual lookup needed.
+✔ Fully automated in CI
+✔ Coverage reports generated
 
-To enable remote state (recommended for teams), uncomment the `backend "s3"` block in `terraform/provider.tf` and create the S3 bucket and DynamoDB lock table first.
+---
 
-## Kubernetes setup
+##  Docker
+
+### Build Image
 
 ```bash
-kubectl apply -f k8s/namespace.yaml
-kubectl apply -f k8s/configmap.yaml
-kubectl apply -f k8s/deployment.yaml
-kubectl apply -f k8s/service.yaml
-kubectl apply -f k8s/ingress.yaml
+docker build -t cloud-native-devops-project .
 ```
 
-The Ingress uses `devops.local` by default. For local testing add `127.0.0.1 devops.local` to `/etc/hosts`. For production replace it with your actual domain in `k8s/ingress.yaml`.
+### Run Container
 
-## Monitoring & Alerts
+```bash
+docker run -p 5000:5000 cloud-native-devops-project
+```
 
-Prometheus scrapes `/metrics` every 30s and evaluates the rules in `monitoring/alert-rules.yml`:
+---
 
-| Alert | Condition |
-| --- | --- |
-| HighErrorRate | > 5% of requests returning 5xx for 2m |
-| HighLatency | p95 latency > 1s for 2m |
-| AppDown | Target unreachable for 1m |
+##  CI/CD Pipeline
 
-## Resume bullets
+The pipeline performs:
 
-- Built a cloud-native DevOps project using Flask, Docker, GitHub Actions, Kubernetes, Terraform, Prometheus, and Grafana.
-- Implemented CI/CD for automated testing, coverage reporting, Trivy vulnerability scanning, and image publishing to GitHub Container Registry.
-- Provisioned AWS infrastructure with Terraform using restricted security groups, auto-resolved AMIs, and tagged resources.
-- Integrated Prometheus metrics, Grafana dashboards, and alert rules for proactive monitoring and observability.
-- Applied production security practices: non-root containers, HTTP security headers, structured JSON logging, and secret management via environment variables.
+* ✔ Dependency installation
+* ✔ Automated tests execution
+* ✔ Code coverage analysis
+* ✔ Docker image build
+* ✔ Security scan using Trivy
+* ✔ Image push (on main branch)
 
-## Notes
+---
 
-- Replace `YOUR_GITHUB_ORG` in `k8s/deployment.yaml` before applying Kubernetes manifests.
-- Never commit `.env` — it is git-ignored. Always copy from `.env.example` and set a strong password.
-- `allowed_cidr` in `terraform.tfvars` must be set to your IP — it has no default to prevent accidental open access.
+##  Security
+
+* Integrated **Trivy** vulnerability scanning
+* Detects HIGH & CRITICAL vulnerabilities
+* Pipeline can enforce security gates
+
+---
+
+##  Monitoring
+
+* Prometheus collects application metrics
+* Metrics exposed via:
+
+```bash
+http://localhost:5000/metrics
+```
+
+ 
+
+## Future Enhancements
+
+* Grafana dashboards (visual monitoring)
+*  Kubernetes deployment
+*  Helm charts
+*  Cloud deployment (AWS/GCP/Azure)
+*  Logging (ELK stack)
+
+
+
+
+## Author
+
+**Swati Shrimant Kamble**
+
+
+---
+
+##  Support
+
+If you like this project:
+
+ Star the repo
+ Fork it
+Use it in your portfolio
+
+---
