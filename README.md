@@ -1,7 +1,7 @@
 #  Cloud Native DevOps Project
 
 <p align="center">
-  <b>Production-Ready DevOps Pipeline with CI/CD, Monitoring & Containerization</b>
+  <b> End-to-End cloud-native DevOps pipeline with CI/CD (GitHub Actions), containerization (Docker), monitoring (Prometheus), and infrastructure setup (Kubernetes, Terraform)</b>
 </p>
 
 ---
@@ -10,7 +10,7 @@
 
 <p align="center">
 
-![CI](https://github.com/YOUR-USERNAME/cloud-native-devops-project/actions/workflows/ci-cd.yml/badge.svg)
+![CI](https://github.com/Swati-Kamble28/cloud-native-devops-project/actions/workflows/ci-cd.yml/badge.svg)
 ![Python](https://img.shields.io/badge/Python-3.11-blue)
 ![Flask](https://img.shields.io/badge/Flask-3.0.3-black)
 ![Docker](https://img.shields.io/badge/Docker-Enabled-blue)
@@ -92,18 +92,18 @@ cloud-native-devops-project/
 
 ##  Key Features
 
-✔ REST API with multiple endpoints
-✔ Health & readiness probes
-✔ Prometheus metrics (`/metrics`)
-✔ Automated testing (Pytest)
-✔ Test coverage reporting (~88%)
-✔ Docker image build & scan
-✔ CI/CD automation (GitHub Actions)
-✔ Security scanning with Trivy
+ REST API with multiple endpoints
+Health & readiness probes
+Prometheus metrics (`/metrics`)
+Automated testing (Pytest)
+Test coverage reporting (~88%)
+Docker image build & scan
+CI/CD automation (GitHub Actions)
+ Security scanning with Trivy
 
 ---
 
-## 🔗 API Endpoints
+## API Endpoints
 
 | Endpoint       | Description        |
 | -------------- | ------------------ |
@@ -154,8 +154,8 @@ python -m app.main
 pytest -v --cov=app --cov-report=term-missing
 ```
 
-✔ Fully automated in CI
-✔ Coverage reports generated
+Fully automated in CI
+Coverage reports generated
 
 ---
 
@@ -179,12 +179,12 @@ docker run -p 5000:5000 cloud-native-devops-project
 
 The pipeline performs:
 
-* ✔ Dependency installation
-* ✔ Automated tests execution
-* ✔ Code coverage analysis
-* ✔ Docker image build
-* ✔ Security scan using Trivy
-* ✔ Image push (on main branch)
+* Dependency installation
+* Automated tests execution
+* Code coverage analysis
+* Docker image build
+* Security scan using Trivy
+* Image push (on main branch)
 
 ---
 
